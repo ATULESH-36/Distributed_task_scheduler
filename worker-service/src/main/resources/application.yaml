@@ -1,0 +1,77 @@
+spring:
+  application:
+    name: worker-service
+  
+  # RabbitMQ configuration
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    virtual-host: ${RABBITMQ_VHOST:/}
+    connection-timeout: 10000ms
+    listener:
+      simple:
+        acknowledge-mode: AUTO
+        max-concurrency: 10
+        prefetch: 10
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 1000
+          max-interval: 10000
+          multiplier: 1.0
+
+# RabbitMQ queue and exchange configuration
+rabbitmq:
+  queue:
+    jobs: job-queue
+    job-status-updates: job-status-update-queue
+    dead-letter: job-dlq
+  exchange:
+    jobs: job-exchange
+    status: status-exchange
+    dlq: dlq-exchange
+  routing-key:
+    jobs: job.submit
+    status: job.status.update
+    dlq: job.dead-letter
+
+# Worker configuration
+worker:
+  max-retries: 3
+  timeout-ms: 300000  # 5 minutes
+
+# Server configuration
+server:
+  port: ${SERVER_PORT:8081}
+  servlet:
+    context-path: /
+
+# Logging configuration
+logging:
+  level:
+    root: INFO
+    com.worker: DEBUG
+    org.springframework.amqp: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/worker-service.log
+    max-size: 10MB
+    max-history: 10
+
+# Actuator configuration for monitoring
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    export:
+      simple:
+        enabled: true

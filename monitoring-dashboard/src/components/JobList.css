@@ -1,0 +1,121 @@
+.job-list-container {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow-x: auto;
+}
+
+.job-list {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.job-list thead {
+  background-color: #f8f9fa;
+  border-bottom: 2px solid #e9ecef;
+}
+
+.job-list th {
+  padding: 15px;
+  text-align: left;
+  font-weight: 600;
+  color: #495057;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.job-list td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #e9ecef;
+  color: #495057;
+}
+
+.job-list tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.job-list tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.job-id {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: #667eea;
+  font-weight: 500;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-pending {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.status-running {
+  background-color: #cfe2ff;
+  color: #084298;
+}
+
+.status-completed {
+  background-color: #d1e7dd;
+  color: #0f5132;
+}
+
+.status-failed {
+  background-color: #f8d7da;
+  color: #842029;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions button {
+  padding: 6px 12px;
+  font-size: 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-retry {
+  background-color: #4285F4;
+  color: white;
+}
+
+.btn-retry:hover {
+  background-color: #1f63e8;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(66, 133, 244, 0.3);
+}
+
+.btn-delete {
+  background-color: #EA4335;
+  color: white;
+}
+
+.btn-delete:hover {
+  background-color: #d33425;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(234, 67, 53, 0.3);
+}
+
+.no-jobs {
+  text-align: center;
+  color: #999;
+  font-style: italic;
+}
